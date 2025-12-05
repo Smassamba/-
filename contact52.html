@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - LuqTech</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .earth-bg {
+            background-color: #f8f5f2;
+        }
+        .contact-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        .form-input {
+            border-bottom: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            padding-left: 0;
+            border-radius: 0;
+        }
+        .form-input:focus {
+            border-bottom-color: #3b82f6;
+            box-shadow: none;
+            outline: none;
+        }
+        .map-container {
+            height: 100%;
+            min-height: 300px;
+        }
+        .btn-primary {
+            background: #3b82f6;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+        .hero-banner {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .hero-overlay {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .success-message {
+            display: none;
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+         #mobileMenu {
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px) !important;
+    }
+    header {
+    background-color: white !important;
+}
+    </style>
+</head>
+<body class="earth-bg">
+    <!-- Header avec logo et menu -->
+    <header class="fixed top-0 w-full bg-white/95 backdrop-blur-sm shadow-lg z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">L</span>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-800">Luqtech</span>
+                </div>
+
+                <!-- Navigation Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium">
+                        Accueil
+                    </a>
+                    <a href="lastapropos.html" class="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium">
+                        À propos
+                    </a>
+                    
+                    <a href="contact52.html" class="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium">
+                        Contact
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2" id="menuButton">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="md:hidden mt-4 py-4 border-t border-gray-200/50 hidden bg-white/80 backdrop-blur-lg" id="mobileMenu">
+                <nav class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium py-2 px-4 rounded-lg hover:bg-blue-50/50">
+                        Accueil
+                    </a>
+                    <a href="lastapropos.html" class="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium py-2 px-4 rounded-lg hover:bg-blue-50/50">
+                        À propos
+                    </a>
+                   
+                    <a href="contact52.html" class="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium py-2 px-4 rounded-lg hover:bg-blue-50/50">
+                        Contact
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Banner avec image informatique -->
+    <div class="hero-banner" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+        <div class="hero-overlay h-full w-full flex items-center justify-center">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Contactez-nous</h1>
+                <p class="text-xl text-gray-200 max-w-2xl mx-auto">
+                    Discutons de votre projet numérique avec notre équipe d'experts
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-20 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-xl p-8 lg:p-12 contact-card">
+                    <h3 class="text-2xl font-medium text-gray-900 mb-8">Envoyez-nous un message</h3>
+                    
+                    <!-- Success Message (hidden by default) -->
+                    <div id="success-message" class="success-message">
+                        <strong class="font-bold">Message envoyé !</strong>
+                        <span class="block sm:inline">Nous vous répondrons dans les plus brefs délais.</span>
+                    </div>
+                    
+                    <form 
+                        id="contact-form"
+                        action="https://formsubmit.co/massambasarr702@gmail.com" 
+                        method="POST"
+                        class="space-y-8"
+                    >
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nom complet *</label>
+                                <input type="text" name="name" required class="w-full py-3 form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                                <input type="email" name="email" required class="w-full py-3 form-input">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+                                <input type="tel" name="phone" class="w-full py-3 form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Entreprise</label>
+                                <input type="text" name="company" class="w-full py-3 form-input">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                            <textarea name="message" rows="5" required class="w-full py-3 form-input"></textarea>
+                        </div>
+
+                        <!-- FormSubmit Configuration -->
+                        <input type="hidden" name="_next" value="https://yourwebsite.com/thank-you.html">
+                        <input type="hidden" name="_subject" value="Nouveau message depuis le formulaire de contact">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="text" name="_honey" style="display:none">
+                        <input type="hidden" name="_captcha" value="false">
+
+                        <button type="submit" class="btn-primary text-white px-8 py-4 rounded-lg font-medium">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info + Map -->
+                <div class="space-y-8">
+                    <div class="bg-white rounded-xl p-8 lg:p-12 contact-card">
+                        <h3 class="text-2xl font-medium text-gray-900 mb-8">Nos coordonnées</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Adresse</h4>
+                                    <p class="text-gray-600">43 Rue du chemin des planches</p>
+                                    <p class="text-gray-600">59300 Valenciennes, France</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5 text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Email</h4>
+                                    <p class="text-gray-600">massambasarr702@gmail.com</p>
+                                    <p class="text-sm text-gray-500">Réponse sous 24h</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5 text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Téléphone</h4>
+                                    <p class="text-gray-600">06 62 48 37 79</p>
+                                
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Google Maps -->
+                    <div class="bg-white rounded-xl overflow-hidden contact-card">
+                        <div class="map-container">
+                            <iframe 
+                                src="https://www.google.com/maps/place/43+Rue+du+Chemin+des+Planches,+59300+Valenciennes/@50.3524283,3.514842,17z/data=!4m15!1m8!3m7!1s0x47c2edb97a2ef821:0x57655fe7c2cf08fa!2s43+Rue+du+Chemin+des+Planches,+59300+Valenciennes!3b1!8m2!3d50.3524249!4d3.5174169!16s%2Fg%2F11tc1gq4cx!3m5!1s0x47c2edb97a2ef821:0x57655fe7c2cf08fa!8m2!3d50.3524249!4d3.5174169!16s%2Fg%2F11tc1gq4cx?entry=ttu&g_ep=EgoyMDI1MDgxOS4wIKXMDSoASAFQAw%3D%3D" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy"
+                            ></iframe>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+        
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const successMessage = document.getElementById('success-message');
+            
+            // Change button state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Envoi en cours...';
+            
+            // Send form data
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+            })
+            .then(response => {
+                if (response.ok) {
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    
+                    // Reset form fields
+                    form.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                } else {
+                    throw new Error('Erreur réseau');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("Une erreur s'est produite. Veuillez réessayer.");
+            })
+            .finally(() => {
+                // Reset button state
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Envoyer le message';
+            });
+        });
+    </script>
+
+    <footer class="bg-gradient-to-b from-gray-800 to-gray-900 text-white">
+        <div class="container mx-auto px-4 py-16">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Company Info - Version améliorée -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center transform hover:rotate-12 transition-transform">
+                            <span class="text-white font-bold text-2xl">L</span>
+                        </div>
+                        <span class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-blue-600">Luqtech</span>
+                    </div>
+                    <p class="text-gray-300 mb-8 leading-relaxed text-lg">
+                        Votre partenaire technologique pour des solutions digitales innovantes et performantes depuis 2025.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-icon w-12 h-12 bg-gray-700 hover:bg-blue-600 rounded-full flex items-center justify-center transition-all duration-300">
+                            <i data-lucide="facebook" class="w-6 h-6"></i>
+                        </a>
+                        <a href="#" class="social-icon w-12 h-12 bg-gray-700 hover:bg-blue-400 rounded-full flex items-center justify-center transition-all duration-300">
+                            <i data-lucide="twitter" class="w-6 h-6"></i>
+                        </a>
+                        <a href="#" class="social-icon w-12 h-12 bg-gray-700 hover:bg-blue-700 rounded-full flex items-center justify-center transition-all duration-300">
+                            <i data-lucide="linkedin" class="w-6 h-6"></i>
+                        </a>
+                        <a href="#" class="social-icon w-12 h-12 bg-gray-700 hover:bg-pink-600 rounded-full flex items-center justify-center transition-all duration-300">
+                            <i data-lucide="instagram" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Services - Version améliorée -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 border-b border-blue-600 pb-2 inline-block">Nos Services</h3>
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="#" class="footer-link text-gray-300 hover:text-white transition-all duration-300 flex items-center">
+                                <i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-blue-400"></i>
+                                Développement Web et Digitalisation
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-link text-gray-300 hover:text-white transition-all duration-300 flex items-center">
+                                <i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-blue-400"></i>
+                                Agent et Receptionniste IA 
+                            </a>
+                        </li>
+                    
+                        <li>
+                            <a href="#" class="footer-link text-gray-300 hover:text-white transition-all duration-300 flex items-center">
+                                <i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-blue-400"></i>
+                                Réseau et Infrastructure 
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-link text-gray-300 hover:text-white transition-all duration-300 flex items-center">
+                                <i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-blue-400"></i>
+                                Maintenance et Dépannage PC
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Liens rapides - Version améliorée -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 border-b border-blue-600 pb-2 inline-block">Navigation</h3>
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="#" class="footer-link text-gray-300 hover:text-white transition-all duration-300 flex items-center">
+                                <i data-lucide="home" class="w-4 h-4 mr-2 text-blue-400"></i>
+                                Accueil
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="footer-link text-gray-300 hover:text-white transition-all duration-300 flex items-center">
+                                <i data-lucide="user" class="w-4 h-4 mr-2 text-blue-400"></i>
+                                À propos
+                            </a>
+                        </li>
+                    
+        
+                        <li>
+                            <a href="#" class="footer-link text-gray-300 hover:text-white transition-all duration-300 flex items-center">
+                                <i data-lucide="mail" class="w-4 h-4 mr-2 text-blue-400"></i>
+                                Contact
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Contact</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-blue-400"></i>
+                            <span class="text-gray-300">06 62 48 37 79</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-blue-400"></i>
+                            <span class="text-gray-300">contact@luqtech.fr</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-blue-400"></i>
+                            <span class="text-gray-300">Valenciennes, France</span>
+                        </div>
+                    </div>
+                </div>
+
+            <!-- Section copyright améliorée -->
+            
+             <!-- ... (contenu précédent inchangé) ... -->
+
+                <!-- Contact Info -->
+                
+            </div> <!-- Fermeture de la div grid md:grid-cols-2 lg:grid-cols-4 -->
+
+            <!-- Section copyright améliorée -->
+            <div class="border-t border-gray-800 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-300 text-sm">
+                        © 2025 Luqtech. Tous droits réservés.
+                    </p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="text-gray-300 hover:text-white text-sm transition-colors">
+                            Mentions légales
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white text-sm transition-colors">
+                            Politique de confidentialité
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white text-sm transition-colors">
+                            CGV
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- Fermeture de la div container -->
+    </footer>
+        </div>
+    </footer>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script>
+    lucide.createIcons();
+    
+    // Gestion du menu mobile
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    menuButton.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Fermer le menu quand on clique sur un lien
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+    });
+</script>
+</body>
+</html>
